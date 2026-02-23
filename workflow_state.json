@@ -1,0 +1,36 @@
+{
+  "agents": [
+    {
+      "agent_id": "699c316790e0b7e238664e46",
+      "name": "Voice Receptionist Agent",
+      "agent_type": "voice",
+      "accessor": "websocket",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "has_knowledge_base": true,
+      "rag_id": "699c3149b45a5c2df18cedf6",
+      "rag_name": "businessinformationkb5teh",
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "image_output_config": null,
+      "file_output": false
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "699c3149b45a5c2df18cedf6",
+      "rag_name": "businessinformationkb5teh",
+      "name": "Business Information KB",
+      "description": "Knowledge base containing business information including hours, location, services, pricing, and FAQs for the AI receptionist to answer caller questions.",
+      "linked_agent_id": "699c316790e0b7e238664e46",
+      "linked_agent_name": "Voice Receptionist Agent"
+    }
+  ],
+  "schedules": []
+}

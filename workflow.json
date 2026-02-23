@@ -1,0 +1,50 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Inbound Voice Call",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "voice_receptionist_agent",
+        "type": "Agent",
+        "label": "Voice Receptionist Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699c316790e0b7e238664e46",
+        "agent_type": "voice",
+        "accessor": "websocket",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "has_knowledge_base": true,
+        "rag_id": "699c3149b45a5c2df18cedf6",
+        "rag_name": "businessinformationkb5teh",
+        "voice_config": {
+          "initiator": "human",
+          "message": "",
+          "language": "English",
+          "voice": "sage"
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Call Summary Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "voice_receptionist_agent"
+      },
+      {
+        "source": "voice_receptionist_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}
